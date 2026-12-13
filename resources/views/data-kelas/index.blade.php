@@ -60,7 +60,7 @@
             <table class="w-full text-sm text-left min-w-[500px]">
                 <thead class="bg-slate-50 text-slate-500 font-semibold uppercase text-[11px] tracking-wider border-b border-slate-200/80">
                     <tr>
-                        <th class="px-6 py-4">Nama Kelas</th>
+                        <th class="px-6 py-4 whitespace-nowrap">Nama Kelas</th>
                         <th class="px-6 py-4">Jurusan</th>
                         <th class="px-6 py-4 text-right">Aksi</th>
                     </tr>
@@ -68,9 +68,9 @@
                 <tbody class="divide-y divide-slate-100">
                     @forelse($kelas as $k)
                         <tr class="hover:bg-slate-50/60 transition-colors">
-                            <td class="px-6 py-4 font-bold text-slate-800">
+                            <td class="px-6 py-4 font-bold text-slate-800 whitespace-nowrap">
                                 <span class="inline-flex items-center gap-2">
-                                    <span class="w-2 h-2 rounded-full bg-navy"></span>
+                                    <span class="w-2 h-2 rounded-full bg-navy shrink-0"></span>
                                     {{ $k->nama_kelas }}
                                 </span>
                             </td>
