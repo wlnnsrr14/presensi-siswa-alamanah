@@ -32,11 +32,9 @@ class NewPasswordController extends Controller
 
         $user = User::where('email', $email)->first();
 
-        // Validasi: Token harus terdaftar dan masih berlaku di sistem (maksimal 60 detik)
+        // Validasi: Token harus terdaftar dan masih berlaku di sistem (maksimal 60 menit)
         if (!$user || !Password::broker()->tokenExists($user, $token)) {
-            return redirect()->route('password.request')->withErrors([
-                'username' => 'Tautan reset password tidak valid atau sudah kedaluwarsa (lebih dari 60 detik). Silakan ajukan reset password baru.',
-            ]);
+            abort(410, 'Tautan reset password tidak valid atau sudah kedaluwarsa (lebih dari 60 menit). Silakan ajukan reset password baru.');
         }
 
         return view('auth.reset-password', [
