@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" style="overflow-x: hidden;">
+<html lang="id" class="overflow-x-clip">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,14 +10,14 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 </head>
-<body class="bg-slate-50 font-sans text-slate-800 antialiased overflow-x-hidden" x-data="{ sidebarOpen: false }">
+<body class="bg-slate-50 font-sans text-slate-800 antialiased overflow-x-clip" x-data="{ sidebarOpen: false }">
 
     <div class="min-h-screen flex">
 
         {{-- SIDEBAR --}}
         <aside
-               class="fixed inset-y-0 left-0 z-30 w-64 text-white shrink-0 overflow-hidden
-                      -translate-x-full lg:translate-x-0 lg:static lg:flex lg:flex-col
+               class="fixed inset-y-0 left-0 z-30 w-64 h-dvh lg:h-auto text-white shrink-0 overflow-hidden flex flex-col
+                      -translate-x-full lg:translate-x-0 lg:static
                       transition-transform duration-300 lg:transition-none
                       bg-gradient-to-b from-[#002b47] via-[#004e7c] to-[#001f35] border-r border-white/10 shadow-2xl"
                :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'">
