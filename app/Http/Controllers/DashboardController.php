@@ -111,6 +111,8 @@ class DashboardController extends Controller
             ->sortBy('persentase')->values();
         $siswaPantau = $earlyWarning->where('status', 'pantau')
             ->sortBy('persentase')->values();
+        $siswaAman = $earlyWarning->where('status', 'aman')
+            ->sortBy('persentase')->values();
 
         if (auth()->user()->isAdmin()) {
             $totalSiswa     = Siswa::where('status', 'aktif')->count();
@@ -121,13 +123,13 @@ class DashboardController extends Controller
             return view('dashboard.admin', compact(
                 'statistikPresensi', 'kelasBelumInput',
                 'totalSiswa', 'totalLaki', 'totalPerempuan', 'totalLulus', 'dataGrafik',
-                'earlyWarning', 'earlyWarningSummary', 'siswaPerhatian', 'siswaPantau'
+                'earlyWarning', 'earlyWarningSummary', 'siswaPerhatian', 'siswaPantau', 'siswaAman'
             ));
         }
 
         return view('dashboard.user', compact(
             'statistikPresensi', 'kelasBelumInput', 'dataGrafik',
-            'earlyWarning', 'earlyWarningSummary', 'siswaPerhatian', 'siswaPantau'
+            'earlyWarning', 'earlyWarningSummary', 'siswaPerhatian', 'siswaPantau', 'siswaAman'
         ));
     }
 }

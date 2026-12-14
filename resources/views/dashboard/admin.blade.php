@@ -283,7 +283,7 @@
 
     {{-- Section 4: Early Warning Siswa --}}
     <div class="mb-6 sm:mb-8">
-        <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+        <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden" x-data="{ ewTab: '{{ $siswaPerhatian->isNotEmpty() ? 'perhatian' : ($siswaPantau->isNotEmpty() ? 'pantau' : 'aman') }}' }">
             {{-- Header --}}
             <div class="flex items-center justify-between gap-2 px-4 sm:px-6 pt-4 sm:pt-6 pb-3 sm:pb-4 border-b border-slate-100">
                 <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
@@ -305,52 +305,58 @@
                 </a>
             </div>
 
-            {{-- Legend + Summary Counter --}}
+            {{-- Legend + Summary Counter (Filter Tabs) --}}
             <div class="grid grid-cols-3 divide-x divide-slate-100 border-b border-slate-100">
                 {{-- Perhatian --}}
-                <div class="flex flex-col items-center justify-center gap-0.5 sm:gap-1 py-3 px-1.5 sm:py-4 sm:px-3 bg-rose-50/40 text-center">
+                <button type="button" @click="ewTab = 'perhatian'"
+                        class="flex flex-col items-center justify-center gap-0.5 sm:gap-1 py-3 px-1.5 sm:py-4 sm:px-3 text-center transition-all cursor-pointer focus:outline-none"
+                        :class="ewTab === 'perhatian' ? 'bg-rose-50 ring-2 ring-inset ring-rose-400/60' : 'bg-rose-50/40 hover:bg-rose-50/70'">
                     <span class="text-lg sm:text-3xl font-black text-rose-600">{{ $earlyWarningSummary['perhatian'] }}</span>
                     <div class="flex items-center justify-center gap-1 sm:gap-1.5">
                         <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-rose-500 inline-block shrink-0"></span>
                         <span class="text-[9px] sm:text-[11px] font-bold text-rose-700 uppercase tracking-tight sm:tracking-wide leading-tight">Perlu Perhatian</span>
                     </div>
                     <span class="text-[8.5px] sm:text-[10px] text-slate-500 leading-tight">Kehadiran &lt; 75%</span>
-                </div>
+                </button>
                 {{-- Pantau --}}
-                <div class="flex flex-col items-center justify-center gap-0.5 sm:gap-1 py-3 px-1.5 sm:py-4 sm:px-3 bg-amber-50/40 text-center">
+                <button type="button" @click="ewTab = 'pantau'"
+                        class="flex flex-col items-center justify-center gap-0.5 sm:gap-1 py-3 px-1.5 sm:py-4 sm:px-3 text-center transition-all cursor-pointer focus:outline-none"
+                        :class="ewTab === 'pantau' ? 'bg-amber-50 ring-2 ring-inset ring-amber-400/60' : 'bg-amber-50/40 hover:bg-amber-50/70'">
                     <span class="text-lg sm:text-3xl font-black text-amber-600">{{ $earlyWarningSummary['pantau'] }}</span>
                     <div class="flex items-center justify-center gap-1 sm:gap-1.5">
                         <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-400 inline-block shrink-0"></span>
                         <span class="text-[9px] sm:text-[11px] font-bold text-amber-700 uppercase tracking-tight sm:tracking-wide leading-tight">Perlu Dipantau</span>
                     </div>
                     <span class="text-[8.5px] sm:text-[10px] text-slate-500 leading-tight">Kehadiran 75–89%</span>
-                </div>
+                </button>
                 {{-- Aman --}}
-                <div class="flex flex-col items-center justify-center gap-0.5 sm:gap-1 py-3 px-1.5 sm:py-4 sm:px-3 bg-emerald-50/40 text-center">
+                <button type="button" @click="ewTab = 'aman'"
+                        class="flex flex-col items-center justify-center gap-0.5 sm:gap-1 py-3 px-1.5 sm:py-4 sm:px-3 text-center transition-all cursor-pointer focus:outline-none"
+                        :class="ewTab === 'aman' ? 'bg-emerald-50 ring-2 ring-inset ring-emerald-400/60' : 'bg-emerald-50/40 hover:bg-emerald-50/70'">
                     <span class="text-lg sm:text-3xl font-black text-emerald-600">{{ $earlyWarningSummary['aman'] }}</span>
                     <div class="flex items-center justify-center gap-1 sm:gap-1.5">
                         <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-500 inline-block shrink-0"></span>
                         <span class="text-[9px] sm:text-[11px] font-bold text-emerald-700 uppercase tracking-tight sm:tracking-wide leading-tight">Aman</span>
                     </div>
                     <span class="text-[8.5px] sm:text-[10px] text-slate-500 leading-tight">Kehadiran ≥ 90%</span>
-                </div>
+                </button>
             </div>
 
             {{-- Student Lists --}}
             <div class="p-3.5 sm:p-6">
-                @if($siswaPerhatian->isEmpty() && $siswaPantau->isEmpty())
-                    <div class="flex flex-col items-center justify-center py-6 sm:py-8 text-center">
-                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-emerald-100 flex items-center justify-center mb-3">
-                            <svg class="w-6 h-6 sm:w-7 sm:h-7 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                            </svg>
+                {{-- Tab: Perlu Perhatian --}}
+                <div x-show="ewTab === 'perhatian'">
+                    @if($siswaPerhatian->isEmpty())
+                        <div class="flex flex-col items-center justify-center py-6 sm:py-8 text-center">
+                            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-emerald-100 flex items-center justify-center mb-3">
+                                <svg class="w-6 h-6 sm:w-7 sm:h-7 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <p class="text-xs sm:text-sm font-semibold text-slate-700">Tidak ada siswa pada kategori Perlu Perhatian</p>
+                            <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Tidak ada siswa dengan kehadiran di bawah 75% bulan ini.</p>
                         </div>
-                        <p class="text-xs sm:text-sm font-semibold text-slate-700">Semua siswa dalam kondisi aman!</p>
-                        <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Tidak ada siswa dengan kehadiran di bawah 90% bulan ini.</p>
-                    </div>
-                @else
-                    {{-- Perlu Perhatian --}}
-                    @if($siswaPerhatian->isNotEmpty())
+                    @else
                         <div class="mb-5 sm:mb-6" x-data="{ 
                             page: 1, 
                             perPage: 5, 
@@ -433,9 +439,21 @@
                             </div>
                         </div>
                     @endif
+                </div>
 
-                    {{-- Perlu Dipantau --}}
-                    @if($siswaPantau->isNotEmpty())
+                {{-- Tab: Perlu Dipantau --}}
+                <div x-show="ewTab === 'pantau'" x-cloak>
+                    @if($siswaPantau->isEmpty())
+                        <div class="flex flex-col items-center justify-center py-6 sm:py-8 text-center">
+                            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-emerald-100 flex items-center justify-center mb-3">
+                                <svg class="w-6 h-6 sm:w-7 sm:h-7 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <p class="text-xs sm:text-sm font-semibold text-slate-700">Tidak ada siswa pada kategori Perlu Dipantau</p>
+                            <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Tidak ada siswa dengan kehadiran 75–89% bulan ini.</p>
+                        </div>
+                    @else
                         <div x-data="{ 
                             page: 1, 
                             perPage: 5, 
@@ -518,7 +536,83 @@
                             </div>
                         </div>
                     @endif
-                @endif
+                </div>
+
+                {{-- Tab: Aman --}}
+                <div x-show="ewTab === 'aman'" x-cloak>
+                    @if($siswaAman->isEmpty())
+                        <div class="flex flex-col items-center justify-center py-6 sm:py-8 text-center">
+                            <p class="text-xs sm:text-sm font-semibold text-slate-700">Belum ada data siswa pada kategori Aman</p>
+                            <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Belum ada siswa dengan kehadiran ≥ 90% bulan ini.</p>
+                        </div>
+                    @else
+                        <div x-data="{ 
+                            page: 1, 
+                            perPage: 5, 
+                            total: {{ $siswaAman->count() }},
+                            get totalPages() { return Math.ceil(this.total / this.perPage) || 1; },
+                            nextPage() { if(this.page < this.totalPages) this.page++; },
+                            prevPage() { if(this.page > 1) this.page--; }
+                        }">
+                            <div class="flex items-center justify-between gap-2 sm:gap-3 mb-2.5 sm:mb-3">
+                                <div class="flex items-center gap-1.5 sm:gap-2">
+                                    <span class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-bold bg-emerald-100 text-emerald-800">
+                                        Aman
+                                    </span>
+                                    <span class="text-[10px] sm:text-xs text-slate-400">Kehadiran ≥ 90%</span>
+                                </div>
+                                <span class="text-[10px] sm:text-xs font-semibold text-slate-500">Total: {{ $siswaAman->count() }} siswa</span>
+                            </div>
+
+                            <div class="space-y-2 sm:space-y-2.5">
+                                @foreach($siswaAman as $index => $s)
+                                    <div x-show="Math.floor({{ $index }} / perPage) + 1 === page" x-cloak
+                                         class="flex items-center gap-2.5 sm:gap-4 p-2.5 sm:p-3.5 rounded-xl bg-emerald-50/50 border border-emerald-100 hover:border-emerald-200 transition-colors">
+                                        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold text-xs sm:text-sm shrink-0">
+                                            {{ strtoupper(substr($s['nama'], 0, 1)) }}
+                                        </div>
+                                        <div class="flex-1 min-w-0">
+                                            <p class="text-xs sm:text-sm font-bold text-slate-800 truncate">{{ $s['nama'] }}</p>
+                                            <p class="text-[9.5px] sm:text-[11px] text-slate-500 leading-snug">
+                                                <span class="font-semibold text-slate-700">{{ $s['kelas'] }}</span> &bull;
+                                                Hadir: <span class="font-semibold text-emerald-600">{{ $s['hadir'] }}x</span> &bull;
+                                                Izin: <span class="font-semibold text-amber-600">{{ $s['izin'] }}x</span> &bull;
+                                                Sakit: <span class="font-semibold text-sky-600">{{ $s['sakit'] }}x</span> &bull;
+                                                Alpa: <span class="font-semibold text-rose-600">{{ $s['alpa'] }}x</span>
+                                            </p>
+                                        </div>
+                                        <div class="shrink-0 text-right">
+                                            <span class="text-sm sm:text-lg font-black text-emerald-600">{{ $s['persentase'] }}%</span>
+                                            <div class="w-12 sm:w-20 h-1 sm:h-1.5 bg-emerald-100 rounded-full mt-0.5 sm:mt-1 overflow-hidden">
+                                                <div class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: {{ $s['persentase'] }}%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+
+                            <div class="mt-4 pt-3.5 flex items-center justify-between border-t border-emerald-100/70">
+                                <span class="text-[11px] sm:text-xs text-slate-500">
+                                    Halaman <span class="font-bold text-slate-700" x-text="page">1</span> dari <span class="font-bold text-slate-700" x-text="totalPages">{{ ceil($siswaAman->count() / 5) }}</span>
+                                    <span class="text-slate-400">({{ $siswaAman->count() }} siswa)</span>
+                                </span>
+                                <div class="inline-flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl p-1 shadow-2xs">
+                                    <button type="button" @click="prevPage()" :disabled="page <= 1" title="Halaman Sebelumnya"
+                                        class="w-7 h-7 flex items-center justify-center rounded-lg text-slate-600 hover:text-emerald-600 hover:bg-emerald-50 disabled:opacity-30 disabled:cursor-not-allowed transition-all">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+                                    </button>
+                                    <span class="px-2.5 py-0.5 text-xs font-bold text-emerald-700 bg-emerald-50 rounded-lg select-none">
+                                        <span x-text="page">1</span> / <span x-text="totalPages">{{ ceil($siswaAman->count() / 5) }}</span>
+                                    </span>
+                                    <button type="button" @click="nextPage()" :disabled="page >= totalPages" title="Halaman Berikutnya"
+                                        class="w-7 h-7 flex items-center justify-center rounded-lg text-slate-600 hover:text-emerald-600 hover:bg-emerald-50 disabled:opacity-30 disabled:cursor-not-allowed transition-all">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    @endif
+                </div>
             </div>
         </div>
     </div>
