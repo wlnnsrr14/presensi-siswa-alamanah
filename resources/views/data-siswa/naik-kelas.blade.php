@@ -266,14 +266,7 @@
                                                     @foreach($pilihanKelas11 as $pilihan)
                                                         <option value="{{ $pilihan }}">{{ $pilihan }}</option>
                                                     @endforeach
-                                                    <option value="__custom__">DLL (+ Ketik Kelas Baru...)</option>
                                                 </select>
-
-                                                <input type="text"
-                                                       name="target_kelas_custom[{{ $kelas->id }}]"
-                                                       id="target_kelas_custom_{{ $kelas->id }}"
-                                                       placeholder="Ketik kelas baru..."
-                                                       class="hidden rounded-lg border border-amber-300 bg-white px-2 py-1 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 transition shadow-2xs w-36">
 
                                                 <button type="button"
                                                         onclick="submitKenaikanKelas10('{{ $kelas->id }}', '{{ $kelas->nama_kelas }}')"
