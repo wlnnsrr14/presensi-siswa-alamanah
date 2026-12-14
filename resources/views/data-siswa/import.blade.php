@@ -45,7 +45,7 @@
         <div class="space-y-5">
             <div>
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Tahun Akademik Default <span class="text-slate-400 font-normal">(opsional jika ada di file)</span></label>
-                <input type="text" name="tahun_akademik" value="{{ old('tahun_akademik', $tahunAkademikDefault ?? '2024/2025') }}" placeholder="Contoh: 2024/2025"
+                <input type="text" name="tahun_akademik" value="{{ old('tahun_akademik') }}" placeholder="Contoh: 2024/2025"
                        class="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-2.5 text-sm text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy transition">
                 <p class="text-[11px] text-slate-400 mt-1">Digunakan untuk mengisi data siswa jika kolom tahun akademik di berkas Excel tidak diisi.</p>
             </div>
