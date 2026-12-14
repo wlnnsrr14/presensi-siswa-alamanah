@@ -278,7 +278,7 @@
                                         Edit
                                     </a>
                                     <form action="{{ route('data-siswa.destroy', $s) }}" method="POST"
-                                          onsubmit="return confirm('Hapus siswa {{ $s->nama }}?')" class="inline-block">
+                                          onsubmit="return confirmFormSubmit(event, 'Hapus siswa {{ $s->nama }}?')" class="inline-block">
                                         @csrf @method('DELETE')
                                         <button type="submit"
                                                 class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 transition-all border border-rose-200/60"
@@ -314,7 +314,7 @@
     @if($siswa->total() > 0)
         <div class="mt-8 pt-6 border-t border-slate-200/80 flex justify-end">
             <form action="{{ route('data-siswa.destroy-all') }}" method="POST"
-                  onsubmit="return confirm('Yakin ingin menghapus SELURUH data siswa? Tindakan ini tidak bisa dibatalkan.')">
+                  onsubmit="return confirmFormSubmit(event, 'Yakin ingin menghapus SELURUH data siswa? Tindakan ini tidak bisa dibatalkan.', 'Konfirmasi Hapus Semua', true, 'Ya, Hapus Semua')">
                 @csrf @method('DELETE')
                 <button type="submit" class="inline-flex items-center gap-1.5 text-rose-600 hover:text-rose-700 text-xs font-semibold px-3 py-2 rounded-lg bg-rose-50 border border-rose-200/60 hover:bg-rose-100 transition-all">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -364,7 +364,7 @@
 
             {{-- Scrollable Form Content --}}
             <form action="{{ route('data-siswa.ganti-semester') }}" method="POST"
-                  onsubmit="return confirm('Apakah Anda yakin ingin mengganti semester aktif untuk seluruh siswa aktif sekarang?')"
+                  onsubmit="return confirmFormSubmit(event, 'Apakah Anda yakin ingin mengganti semester aktif untuk seluruh siswa aktif sekarang?', 'Konfirmasi Ganti Semester', false, 'Ya, Ganti Semester')"
                   class="flex flex-col flex-1 min-h-0 overflow-hidden">
                 @csrf
 
@@ -419,7 +419,7 @@
         function validateDataSiswaFilter(form) {
             const input = form.querySelector('input[name="tahun_akademik"]');
             if (!input || !input.value.trim()) {
-                alert('Tahun Akademik wajib diisi.');
+                showAppAlert('Tahun Akademik wajib diisi.');
                 if (input) input.focus();
                 return false;
             }

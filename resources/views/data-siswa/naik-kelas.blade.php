@@ -466,7 +466,7 @@
             function submitKenaikanKelas10(kelasId, namaKelas) {
                 const tahunInput = document.querySelector('input[name="tahun_akademik_baru"]');
                 if (tahunInput && !tahunInput.value.trim()) {
-                    alert('Harap isi Tahun Akademik Baru terlebih dahulu di bagian atas formulir.');
+                    showAppAlert('Harap isi Tahun Akademik Baru terlebih dahulu di bagian atas formulir.');
                     tahunInput.focus();
                     return;
                 }
@@ -479,7 +479,7 @@
                 }
 
                 if (!targetName) {
-                    alert('Silakan pilih "Naik ke kelas" untuk ' + namaKelas + ' terlebih dahulu (misal: XI RPL, XI PG, dll).');
+                    showAppAlert('Silakan pilih "Naik ke kelas" untuk ' + namaKelas + ' terlebih dahulu (misal: XI RPL, XI PG, dll).');
                     if (select) select.focus();
                     return;
                 }
@@ -487,27 +487,30 @@
                 const container = document.getElementById('class-group-' + kelasId);
                 const checkedBoxes = container ? container.querySelectorAll('input.siswa-checkbox:checked') : [];
                 if (checkedBoxes.length === 0) {
-                    alert('Tidak ada siswa yang dicentang di ' + namaKelas + '. Centang minimal 1 siswa yang akan dinaikkan ke ' + targetName + '.');
+                    showAppAlert('Tidak ada siswa yang dicentang di ' + namaKelas + '. Centang minimal 1 siswa yang akan dinaikkan ke ' + targetName + '.');
                     return;
                 }
 
-                if (!confirm('Konfirmasi Kenaikan Kelas:\nNaikkan ' + checkedBoxes.length + ' siswa terpilih dari ' + namaKelas + ' ke ' + targetName + '?')) {
-                    return;
-                }
-
-                const actionInput = document.getElementById('action_kelas_id_input');
-                if (actionInput) {
-                    actionInput.value = kelasId;
-                }
-
-                prepareDataBeforeSubmit();
-                document.getElementById('form-naik-kelas').submit();
+                showAppConfirm(
+                    'Naikkan ' + checkedBoxes.length + ' siswa terpilih dari ' + namaKelas + ' ke ' + targetName + '?',
+                    function () {
+                        const actionInput = document.getElementById('action_kelas_id_input');
+                        if (actionInput) {
+                            actionInput.value = kelasId;
+                        }
+                        prepareDataBeforeSubmit();
+                        document.getElementById('form-naik-kelas').submit();
+                    },
+                    'Konfirmasi Kenaikan Kelas',
+                    false,
+                    'Ya, Naikkan'
+                );
             }
 
             function validateFullSubmit() {
                 const tahunInput = document.querySelector('input[name="tahun_akademik_baru"]');
                 if (tahunInput && !tahunInput.value.trim()) {
-                    alert('Harap isi Tahun Akademik Baru terlebih dahulu sebelum memproses.');
+                    showAppAlert('Harap isi Tahun Akademik Baru terlebih dahulu sebelum memproses.');
                     tahunInput.focus();
                     return false;
                 }
@@ -542,12 +545,17 @@
                     actionInput.value = '';
                 }
 
-                if (!confirm('Apakah Anda yakin ingin memproses kenaikan kelas untuk seluruh kelas sekarang? Pastikan Tahun Akademik Baru dan siswa yang tinggal kelas sudah benar.')) {
-                    return false;
-                }
-
-                prepareDataBeforeSubmit();
-                return true;
+                showAppConfirm(
+                    'Apakah Anda yakin ingin memproses kenaikan kelas untuk seluruh kelas sekarang? Pastikan Tahun Akademik Baru dan siswa yang tinggal kelas sudah benar.',
+                    function () {
+                        prepareDataBeforeSubmit();
+                        document.getElementById('form-naik-kelas').submit();
+                    },
+                    'Konfirmasi Kenaikan Kelas',
+                    false,
+                    'Ya, Proses'
+                );
+                return false;
             }
 
             function checkAllClass(containerId, isChecked) {

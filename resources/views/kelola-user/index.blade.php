@@ -108,7 +108,7 @@
                                     </button>
 
                                     <form action="{{ route('kelola-user.destroy', $user) }}" method="POST"
-                                          onsubmit="return confirm('Hapus user {{ $user->nama }}?')" class="inline-block">
+                                          onsubmit="return confirmFormSubmit(event, 'Hapus user {{ $user->nama }}?')" class="inline-block">
                                         @csrf @method('DELETE')
                                         <button type="submit"
                                                 class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 transition-all border border-rose-200/60">

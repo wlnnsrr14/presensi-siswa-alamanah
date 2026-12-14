@@ -197,5 +197,99 @@
         </div>
     </div>
 
+    {{-- Global Custom Alert & Confirm Modal --}}
+    <div id="app-dialog-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-100 max-w-md w-full overflow-hidden">
+            <div class="p-5 sm:p-6">
+                <div class="flex items-start gap-3.5">
+                    <div id="app-dialog-icon-wrap" class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                        </svg>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h3 id="app-dialog-title" class="text-base font-bold text-slate-800">Peringatan</h3>
+                        <p id="app-dialog-message" class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed whitespace-pre-line"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="px-5 sm:px-6 py-3.5 bg-slate-50 border-t border-slate-100 flex justify-end gap-2.5">
+                <button type="button" id="app-dialog-cancel"
+                        class="hidden px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold transition-colors cursor-pointer">
+                    Batal
+                </button>
+                <button type="button" id="app-dialog-ok"
+                        class="px-4 py-2 rounded-xl bg-navy hover:bg-navy-deep text-white text-xs font-bold shadow-xs transition-colors cursor-pointer">
+                    Mengerti
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const modal = document.getElementById('app-dialog-modal');
+            const titleEl = document.getElementById('app-dialog-title');
+            const msgEl = document.getElementById('app-dialog-message');
+            const iconWrap = document.getElementById('app-dialog-icon-wrap');
+            const cancelBtn = document.getElementById('app-dialog-cancel');
+            const okBtn = document.getElementById('app-dialog-ok');
+            let onConfirmCb = null;
+
+            function openModal({ title, message, isConfirm, okText, danger, onConfirm }) {
+                titleEl.textContent = title || (isConfirm ? 'Konfirmasi' : 'Peringatan');
+                msgEl.textContent = message || '';
+                onConfirmCb = onConfirm || null;
+
+                iconWrap.className = danger
+                    ? 'w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0'
+                    : 'w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0';
+
+                okBtn.textContent = okText || (isConfirm ? 'Ya, Lanjutkan' : 'Mengerti');
+                okBtn.className = danger
+                    ? 'px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer'
+                    : 'px-4 py-2 rounded-xl bg-navy hover:bg-navy-deep text-white text-xs font-bold shadow-xs transition-colors cursor-pointer';
+
+                if (isConfirm) {
+                    cancelBtn.classList.remove('hidden');
+                } else {
+                    cancelBtn.classList.add('hidden');
+                }
+
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+
+            function closeModal() {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                onConfirmCb = null;
+            }
+
+            cancelBtn.addEventListener('click', closeModal);
+            okBtn.addEventListener('click', function () {
+                const cb = onConfirmCb;
+                closeModal();
+                if (typeof cb === 'function') cb();
+            });
+
+            window.showAppAlert = function (message, title = 'Peringatan') {
+                openModal({ title, message, isConfirm: false });
+            };
+
+            window.showAppConfirm = function (message, onConfirm, title = 'Konfirmasi', danger = false, okText = 'Ya, Lanjutkan') {
+                openModal({ title, message, isConfirm: true, onConfirm, danger, okText });
+            };
+
+            window.confirmFormSubmit = function (event, message, title = 'Konfirmasi Hapus', danger = true, okText = 'Ya, Hapus') {
+                event.preventDefault();
+                const form = event.target.closest('form');
+                window.showAppConfirm(message, function () {
+                    if (form) form.submit();
+                }, title, danger, okText);
+                return false;
+            };
+        })();
+    </script>
 </body>
 </html>
