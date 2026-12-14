@@ -417,7 +417,7 @@
             }
 
             function syncTargetKelasOptions() {
-                const selects = Array.from(document.querySelectorAll('select.target-kelas-select'));
+                const selects = Array.from(document.querySelectorAll('select[id^="target_kelas_"]'));
                 const selectedValues = selects.map(s => s.value).filter(v => v !== '');
 
                 selects.forEach(select => {
