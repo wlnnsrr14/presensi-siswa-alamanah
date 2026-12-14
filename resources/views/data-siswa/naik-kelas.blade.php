@@ -524,17 +524,7 @@
                 });
 
                 if (missingKelas10.length > 0) {
-                    const daftarNama = missingKelas10.map(k => '• ' + k.name).join('\n');
-                    alert('Peringatan: Kenaikan kelas belum dapat diproses!\n\nKelas tujuan untuk tingkat 10 berikut belum dipilih:\n' + daftarNama + '\n\nSilakan pilih "Naik ke kelas" (misal: XI RPL, XI PG, dll) pada masing-masing kelas 10 di atas sebelum memproses kenaikan seluruh kelas.');
-                    
-                    // Buka accordion kelas yang belum diisi dan arahkan fokus
-                    const first = missingKelas10[0];
-                    const firstAcc = document.getElementById('accordion-kelas-' + first.id);
-                    if (firstAcc && firstAcc.__x && firstAcc.__x.$data) {
-                        firstAcc.__x.$data.open = true;
-                    }
-                    first.element.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    first.element.focus();
+                    showNaikKelasWarningModal(missingKelas10);
                     return false;
                 }
 
@@ -610,6 +600,68 @@
                     filterAllClasses('');
                 }
             }
+
+            let pendingMissingKelas = [];
+
+            function showNaikKelasWarningModal(missingList) {
+                pendingMissingKelas = missingList;
+                const listEl = document.getElementById('naik-kelas-warning-list');
+                listEl.innerHTML = missingList.map(k =>
+                    `<li class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-amber-50/80 border border-amber-100 text-xs font-semibold text-slate-700">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>
+                        <span>${k.name}</span>
+                    </li>`
+                ).join('');
+                const modal = document.getElementById('naik-kelas-warning-modal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+
+            function closeNaikKelasWarningModal() {
+                const modal = document.getElementById('naik-kelas-warning-modal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+
+                if (pendingMissingKelas.length > 0) {
+                    const first = pendingMissingKelas[0];
+                    const firstAcc = document.getElementById('accordion-kelas-' + first.id);
+                    if (firstAcc && firstAcc.__x && firstAcc.__x.$data) {
+                        firstAcc.__x.$data.open = true;
+                    }
+                    first.element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    first.element.focus();
+                }
+            }
         </script>
+
+        {{-- Modal Peringatan Kelas Tujuan Belum Dipilih --}}
+        <div id="naik-kelas-warning-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+            <div class="bg-white rounded-2xl shadow-2xl border border-slate-100 max-w-md w-full overflow-hidden">
+                <div class="p-5 sm:p-6">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                            </svg>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="text-base font-bold text-slate-800">Kenaikan Kelas Belum Dapat Diproses</h3>
+                            <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                                Kelas tujuan untuk tingkat 10 berikut belum dipilih. Silakan pilih <span class="font-semibold text-slate-700">Naik ke kelas</span> terlebih dahulu:
+                            </p>
+                        </div>
+                    </div>
+
+                    <ul id="naik-kelas-warning-list" class="mt-4 max-h-48 overflow-y-auto space-y-1.5 pr-1"></ul>
+                </div>
+
+                <div class="px-5 sm:px-6 py-3.5 bg-slate-50 border-t border-slate-100 flex justify-end">
+                    <button type="button" onclick="closeNaikKelasWarningModal()"
+                            class="px-4 py-2 rounded-xl bg-navy hover:bg-navy-deep text-white text-xs font-bold shadow-xs transition-colors cursor-pointer">
+                        Mengerti
+                    </button>
+                </div>
+            </div>
+        </div>
     @endif
 </x-app-custom-layout>
