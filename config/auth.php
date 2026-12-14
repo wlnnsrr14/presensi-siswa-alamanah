@@ -94,7 +94,7 @@ return [
         'users' => [
             'provider' => 'users',
             'table' => 'password_reset_tokens',
-            'expire' => 1, // Kedaluwarsa dalam 1 menit (60 detik)
+            'expire' => 60, // Kedaluwarsa dalam 60 menit
             'throttle' => 60,
         ],
     ],
