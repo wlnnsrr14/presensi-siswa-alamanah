@@ -13,6 +13,9 @@ class SiswaImport implements ToModel, WithHeadingRow, SkipsEmptyRows
 {
     private $tahunAkademikDefault;
     private $semesterDefault;
+    public int $inserted = 0;
+    public int $updated = 0;
+    public int $skipped = 0;
 
     public function __construct($tahunAkademikDefault = null, $semesterDefault = 'Ganjil')
     {
@@ -26,6 +29,7 @@ class SiswaImport implements ToModel, WithHeadingRow, SkipsEmptyRows
         $kelas = Kelas::where('nama_kelas', $namaKelas)->first();
 
         if (!$kelas) {
+            $this->skipped++;
             return null; // baris dilewati kalau nama kelas tidak ditemukan
         }
 
@@ -39,6 +43,7 @@ class SiswaImport implements ToModel, WithHeadingRow, SkipsEmptyRows
         }
 
         if (empty($idSiswa)) {
+            $this->skipped++;
             return null; // baris dilewati jika NIS kosong
         }
 
@@ -65,6 +70,7 @@ class SiswaImport implements ToModel, WithHeadingRow, SkipsEmptyRows
         $nama = isset($row['nama']) ? trim((string)$row['nama']) : (isset($row['nama_siswa']) ? trim((string)$row['nama_siswa']) : '');
 
         if (empty($nama)) {
+            $this->skipped++;
             return null;
         }
 
@@ -90,6 +96,8 @@ class SiswaImport implements ToModel, WithHeadingRow, SkipsEmptyRows
                 'status' => 'aktif',
             ]);
 
+            $this->updated++;
+
             return null;
         }
 
@@ -110,6 +118,8 @@ class SiswaImport implements ToModel, WithHeadingRow, SkipsEmptyRows
             'semester' => $semester,
             'status' => 'aktif',
         ]);
+
+        $this->inserted++;
 
         return $newSiswa;
     }

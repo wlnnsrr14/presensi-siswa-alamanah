@@ -339,9 +339,22 @@ class SiswaController extends Controller
             'semester' => 'nullable|in:Ganjil,Genap',
         ]);
 
-        Excel::import(new SiswaImport($request->tahun_akademik, $request->semester ?? 'Ganjil'), $request->file('file'));
+        $import = new SiswaImport($request->tahun_akademik, $request->semester ?? 'Ganjil');
+        Excel::import($import, $request->file('file'));
 
-        return redirect()->route('data-siswa.index')->with('status', 'Data siswa berhasil diimport.');
+        if ($import->inserted === 0 && $import->updated === 0) {
+            return redirect()->back()->withErrors([
+                'file' => 'Tidak ada data siswa yang berhasil diimpor. Pastikan format kolom (nis, nama, kelas) sesuai dan nama kelas sudah terdaftar.',
+            ]);
+        }
+
+        $message = "Import selesai: {$import->inserted} siswa ditambahkan, {$import->updated} siswa diperbarui";
+        if ($import->skipped > 0) {
+            $message .= ", {$import->skipped} baris dilewati";
+        }
+        $message .= '.';
+
+        return redirect()->route('data-siswa.index')->with('status', $message);
     }
 
     public function naikKelasForm(Request $request)
