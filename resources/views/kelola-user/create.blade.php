@@ -19,7 +19,7 @@
         </x-slot:icon>
     </x-page-header>
 
-    <form method="POST" action="{{ route('kelola-user.store') }}" class="bg-white rounded-2xl shadow-xs border border-slate-200/80 p-6 sm:p-8 max-w-xl">
+    <form method="POST" action="{{ route('kelola-user.store') }}" autocomplete="off" class="bg-white rounded-2xl shadow-xs border border-slate-200/80 p-6 sm:p-8 max-w-xl">
         @csrf
 
         <div class="space-y-5">
@@ -36,7 +36,7 @@
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
                     Username <span class="text-rose-500">*</span>
                 </label>
-                <input type="text" name="username" value="{{ old('username') }}" required placeholder="Contoh: budisantoso"
+                <input type="text" name="username" value="{{ old('username') }}" required autocomplete="off" placeholder="Contoh: budisantoso"
                        class="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy transition">
                 @error('username') <p class="text-rose-500 text-xs font-medium mt-1.5">{{ $message }}</p> @enderror
             </div>
@@ -70,7 +70,7 @@
                     Password Awal <span class="text-rose-500">*</span>
                 </label>
                 <div class="relative">
-                    <input :type="show ? 'text' : 'password'" name="password" required minlength="6" placeholder="Minimal 6 karakter"
+                    <input :type="show ? 'text' : 'password'" name="password" required minlength="6" autocomplete="new-password" placeholder="Minimal 6 karakter"
                            class="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-2.5 pr-11 text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy transition"
                            style="padding-left: 1rem; padding-right: 2.75rem;">
                     <button type="button" @click="show = !show"
