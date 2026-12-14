@@ -20,7 +20,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // Batasi masa aktif cookie "Ingat Saya" (Remember Me) maksimal 7 hari (10.080 menit)
-        Auth::setRememberDuration(60 * 24 * 7);
+        // Batasi masa aktif cookie "Ingat Saya" (Remember Me) maksimal 3 hari (4.320 menit)
+        Auth::setRememberDuration(60 * 24 * 3);
     }
 }
