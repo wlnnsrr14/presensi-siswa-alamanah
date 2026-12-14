@@ -412,6 +412,22 @@
                         }
                     }
                 });
+
+                syncTargetKelasOptions();
+            }
+
+            function syncTargetKelasOptions() {
+                const selects = Array.from(document.querySelectorAll('select.target-kelas-select'));
+                const selectedValues = selects.map(s => s.value).filter(v => v !== '');
+
+                selects.forEach(select => {
+                    const currentVal = select.value;
+                    Array.from(select.options).forEach(opt => {
+                        if (!opt.value) return;
+                        const usedElsewhere = selectedValues.includes(opt.value) && opt.value !== currentVal;
+                        opt.disabled = usedElsewhere;
+                    });
+                });
             }
 
             function prepareDataBeforeSubmit() {
