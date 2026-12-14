@@ -344,7 +344,7 @@ class SiswaController extends Controller
 
         if ($import->inserted === 0 && $import->updated === 0) {
             return redirect()->back()->withErrors([
-                'file' => 'Tidak ada data siswa yang berhasil diimpor. Pastikan format kolom (nis, nama, kelas) sesuai dan nama kelas sudah terdaftar.',
+                'file' => 'Tidak ada data siswa yang berhasil diimpor. Pastikan format kolom (NIS, Nama, Kelas dan Jenis Kelamin) sesuai dan nama kelas sudah terdaftar.',
             ]);
         }
 
