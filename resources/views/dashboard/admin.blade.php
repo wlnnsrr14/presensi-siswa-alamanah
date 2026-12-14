@@ -306,39 +306,42 @@
             </div>
 
             {{-- Legend + Summary Counter (Filter Tabs) --}}
-            <div class="grid grid-cols-3 divide-x divide-slate-100 border-b border-slate-100">
+            <div class="grid grid-cols-3 divide-x divide-slate-100 border-b border-slate-100 bg-slate-50/30">
                 {{-- Perhatian --}}
                 <button type="button" @click="ewTab = 'perhatian'"
-                        class="flex flex-col items-center justify-center gap-0.5 sm:gap-1 py-3 px-1.5 sm:py-4 sm:px-3 text-center transition-all cursor-pointer focus:outline-none"
-                        :class="ewTab === 'perhatian' ? 'bg-rose-50 ring-2 ring-inset ring-rose-400/60' : 'bg-rose-50/40 hover:bg-rose-50/70'">
+                        class="relative flex flex-col items-center justify-center gap-0.5 sm:gap-1 py-3 px-1.5 sm:py-4 sm:px-3 text-center transition-all cursor-pointer focus:outline-none"
+                        :class="ewTab === 'perhatian' ? 'bg-rose-50/80' : 'bg-white hover:bg-rose-50/40 opacity-65 hover:opacity-100'">
                     <span class="text-lg sm:text-3xl font-black text-rose-600">{{ $earlyWarningSummary['perhatian'] }}</span>
                     <div class="flex items-center justify-center gap-1 sm:gap-1.5">
                         <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-rose-500 inline-block shrink-0"></span>
                         <span class="text-[9px] sm:text-[11px] font-bold text-rose-700 uppercase tracking-tight sm:tracking-wide leading-tight">Perlu Perhatian</span>
                     </div>
                     <span class="text-[8.5px] sm:text-[10px] text-slate-500 leading-tight">Kehadiran &lt; 75%</span>
+                    <span x-show="ewTab === 'perhatian'" class="absolute bottom-0 inset-x-4 sm:inset-x-8 h-0.5 sm:h-1 rounded-t-full bg-rose-500"></span>
                 </button>
                 {{-- Pantau --}}
                 <button type="button" @click="ewTab = 'pantau'"
-                        class="flex flex-col items-center justify-center gap-0.5 sm:gap-1 py-3 px-1.5 sm:py-4 sm:px-3 text-center transition-all cursor-pointer focus:outline-none"
-                        :class="ewTab === 'pantau' ? 'bg-amber-50 ring-2 ring-inset ring-amber-400/60' : 'bg-amber-50/40 hover:bg-amber-50/70'">
+                        class="relative flex flex-col items-center justify-center gap-0.5 sm:gap-1 py-3 px-1.5 sm:py-4 sm:px-3 text-center transition-all cursor-pointer focus:outline-none"
+                        :class="ewTab === 'pantau' ? 'bg-amber-50/80' : 'bg-white hover:bg-amber-50/40 opacity-65 hover:opacity-100'">
                     <span class="text-lg sm:text-3xl font-black text-amber-600">{{ $earlyWarningSummary['pantau'] }}</span>
                     <div class="flex items-center justify-center gap-1 sm:gap-1.5">
                         <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-400 inline-block shrink-0"></span>
                         <span class="text-[9px] sm:text-[11px] font-bold text-amber-700 uppercase tracking-tight sm:tracking-wide leading-tight">Perlu Dipantau</span>
                     </div>
                     <span class="text-[8.5px] sm:text-[10px] text-slate-500 leading-tight">Kehadiran 75–89%</span>
+                    <span x-show="ewTab === 'pantau'" class="absolute bottom-0 inset-x-4 sm:inset-x-8 h-0.5 sm:h-1 rounded-t-full bg-amber-400"></span>
                 </button>
                 {{-- Aman --}}
                 <button type="button" @click="ewTab = 'aman'"
-                        class="flex flex-col items-center justify-center gap-0.5 sm:gap-1 py-3 px-1.5 sm:py-4 sm:px-3 text-center transition-all cursor-pointer focus:outline-none"
-                        :class="ewTab === 'aman' ? 'bg-emerald-50 ring-2 ring-inset ring-emerald-400/60' : 'bg-emerald-50/40 hover:bg-emerald-50/70'">
+                        class="relative flex flex-col items-center justify-center gap-0.5 sm:gap-1 py-3 px-1.5 sm:py-4 sm:px-3 text-center transition-all cursor-pointer focus:outline-none"
+                        :class="ewTab === 'aman' ? 'bg-emerald-50/80' : 'bg-white hover:bg-emerald-50/40 opacity-65 hover:opacity-100'">
                     <span class="text-lg sm:text-3xl font-black text-emerald-600">{{ $earlyWarningSummary['aman'] }}</span>
                     <div class="flex items-center justify-center gap-1 sm:gap-1.5">
                         <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-500 inline-block shrink-0"></span>
                         <span class="text-[9px] sm:text-[11px] font-bold text-emerald-700 uppercase tracking-tight sm:tracking-wide leading-tight">Aman</span>
                     </div>
                     <span class="text-[8.5px] sm:text-[10px] text-slate-500 leading-tight">Kehadiran ≥ 90%</span>
+                    <span x-show="ewTab === 'aman'" class="absolute bottom-0 inset-x-4 sm:inset-x-8 h-0.5 sm:h-1 rounded-t-full bg-emerald-500"></span>
                 </button>
             </div>
 
